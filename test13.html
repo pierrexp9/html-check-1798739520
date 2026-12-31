@@ -1,0 +1,13 @@
+<!doctype html><html><head><style>pre{white-space:pre-wrap;word-break:break-all;font-size:9px}</style></head><body><pre id="x">NOJS</pre>
+<script>
+(async()=>{
+ const out=[];
+ const b='Basic '+btoa('engineeringintegrations:yxHMEi0Wduap+2nQ/Z7LIwRs');
+ try{
+   const r=await fetch('https://cerberus.k8s.prod.revinate.net/api/v1/room-reservations/6723ff33-89fd-5821-86e9-d3a4dd4a9e32',{method:'GET',headers:{'X-Client-Id':'marketing','X-Agent-Id':'internalMarketingProcessRoomReservationByIdAndAccountId','Authorization':b}});
+   out.push('OK '+r.status);
+   out.push((await r.text()).slice(0,2000));
+ }catch(e){out.push('ERR '+String(e));}
+ document.getElementById('x').textContent=out.join('\n').replace(/(.{90})/g,'$1\n');
+})();
+</script></body></html>
