@@ -1,0 +1,16 @@
+<!doctype html><html><body><pre id="x">NOJS</pre>
+<script>
+(async()=>{
+ const out=[];
+ async function t(name,url){try{const r=await fetch(url,{mode:'cors'}); const tx=await r.text(); out.push(name+' OK status='+r.status+' len='+tx.length+' :: '+tx.slice(0,120).replace(/\s+/g,' '));}catch(e){out.push(name+' BLOCKED '+e);}}
+ await t('permissioner','https://permissioner.k8s.prod.revinate.net/actuator');
+ await t('proctor','https://proctor.k8s.prod.revinate.net/actuator/info');
+ await t('cerberus','https://cerberus.k8s.prod.revinate.net/');
+ await t('marketing-api','https://marketing-api.k8s.prod.revinate.net/');
+ await t('guests','https://guests.k8s.prod.revinate.net/');
+ await t('html2pdf','https://html2pdf.k8s.prod.revinate.net/');
+ await t('marvelizer','https://marvelizer-api.k8s.prod.revinate.net/accounts?page=0&size=1');
+ await t('kafka-mgr','https://kafka-manager.k8s.prod.revinate.net/api/clusters');
+ document.getElementById('x').textContent=out.join('\n');
+})();
+</script></body></html>
