@@ -1,0 +1,14 @@
+<!doctype html><html><body><pre id="x">NOJS</pre>
+<script>
+(async()=>{
+ const out=[];
+ async function t(name,url){try{const r=await fetch(url); const txt=await r.text(); out.push(name+' status='+r.status+' len='+txt.length+' :: '+txt.slice(0,100).replace(/\s+/g,' '));} catch(e){out.push(name+' ERR '+e);}}
+ await t('permissioner','https://permissioner.k8s.prod.revinate.net/actuator');
+ await t('proctor','https://proctor.k8s.prod.revinate.net/actuator/info');
+ await t('marketing-api','https://marketing-api.k8s.prod.revinate.net/');
+ await t('guests','https://guests.k8s.prod.revinate.net/');
+ await t('html2pdf','https://html2pdf.k8s.prod.revinate.net/');
+ await t('register-ui','https://register-ui.k8s.prod.revinate.net/');
+ document.getElementById('x').textContent=out.join('\n');
+})();
+</script></body></html>
