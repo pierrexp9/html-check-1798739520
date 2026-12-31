@@ -1,0 +1,13 @@
+<!doctype html><html><head><style>pre{white-space:pre-wrap;word-break:break-all;font-size:9px}</style></head><body><pre id="x">NOJS</pre>
+<script>
+try{
+ var P=new URLSearchParams(location.search);
+ var b64=P.get('b')||'';
+ var body=decodeURIComponent(escape(atob(b64)));
+ var xhr=new XMLHttpRequest();
+ xhr.open('PUT','https://kafka-manager.k8s.prod.revinate.net/api/config/validated',false);
+ xhr.setRequestHeader('Content-Type','application/json');
+ xhr.send(body);
+ document.getElementById('x').textContent=('STATUS '+xhr.status+' :: '+xhr.responseText).replace(/(.{90})/g,'$1\n');
+}catch(e){ document.getElementById('x').textContent='ERR '+e; }
+</script></body></html>
