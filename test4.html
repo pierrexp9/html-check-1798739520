@@ -1,0 +1,15 @@
+<!doctype html><html><body><pre id="x">NOJS</pre>
+<script>
+(async()=>{
+ const out=[];
+ const T=[['permissioner','https://permissioner.k8s.prod.revinate.net/actuator'],['proctor','https://proctor.k8s.prod.revinate.net/actuator/info'],['cerberus','https://cerberus.k8s.prod.revinate.net/'],['marketing-api','https://marketing-api.k8s.prod.revinate.net/'],['guests','https://guests.k8s.prod.revinate.net/'],['html2pdf','https://html2pdf.k8s.prod.revinate.net/'],['marvelizer','https://marvelizer-api.k8s.prod.revinate.net/accounts?page=0&size=1'],['kafka-mgr','https://kafka-manager.k8s.prod.revinate.net/api/clusters']];
+ await Promise.all(T.map(async ([name,url])=>{
+   try{
+     const r=await fetch(url,{mode:'cors',signal:AbortSignal.timeout(3000)});
+     const tx=await r.text();
+     out.push(name+' OK '+r.status+' len='+tx.length+' :: '+tx.slice(0,100).replace(/\s+/g,' '));
+   }catch(e){out.push(name+' ERR '+String(e).slice(0,80));}
+ }));
+ document.getElementById('x').textContent=out.join('\n');
+})();
+</script></body></html>
