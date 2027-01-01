@@ -1,0 +1,28 @@
+name: egress_test
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - name: egress probes
+        run: |
+          echo "== MEWS"
+          curl -s -m 30 -o /tmp/mews.out -w "MEWS_HTTP %{http_code} size=%{size_download}\n" -X POST https://api.mews.com/api/connector/v1/configuration/get -H 'Content-Type: application/json' -d '{"ClientToken":"3CDCEDD2185942C0A01410CDB10A4659-4596AC5C64E9A7F4C5AB65C704D6C03","AccessToken":"6156DC24A8854E708C45AA6300A155E4-3668CC00B101116C834DDF37A79E551","Client":"Revinate"}' || true
+          head -c 400 /tmp/mews.out; echo
+          echo "== RMS"
+          curl -s -m 30 -o /tmp/rms.out -w "RMS_HTTP %{http_code} size=%{size_download}\n" https://restapi2.rmscloud.com/ || true
+          head -c 200 /tmp/rms.out; echo
+          echo "== RESDIARY"
+          curl -s -m 30 -o /tmp/rd.out -w "RD_HTTP %{http_code} size=%{size_download}\n" https://api.resdiary.com/api/ConsumerApi/v1/CurrentUser || true
+          head -c 200 /tmp/rd.out; echo
+          echo "== TABLECHECK"
+          curl -s -m 30 -o /tmp/tc.out -w "TC_HTTP %{http_code} size=%{size_download}\n" "https://api.tablecheck.com/api/crm/v1/reservations?shop_id=6841c39912ce7cf3f412103b" -H 'Authorization: LRKG0UNZKR6M00UUGYFMTG1TBBOILVD9HCXOK7BL' || true
+          head -c 200 /tmp/tc.out; echo
+          echo "== CLOCK"
+          curl -s -m 30 -o /tmp/ck.out -w "CK_HTTP %{http_code} size=%{size_download}\n" https://sky-us1.clock-software.com/pms_api/61013/10217/bookings/ || true
+          head -c 200 /tmp/ck.out; echo
+          echo "== IP"
+          curl -s -m 15 https://api.ipify.org; echo
